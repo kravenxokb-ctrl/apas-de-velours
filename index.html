@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APAS de Velours – Sorties et préinscriptions</title>
+<meta name="description" content="APAS de Velours, association bordelaise de randonnée, vélo et trail inclusifs. Programme des sorties et préinscription en ligne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="#" class="brand" data-nav="accueil">
+    <span class="brand-mark" aria-hidden="true">▲</span>
+    <span>APAS <em>de</em> Velours</span>
+  </a>
+  <nav>
+    <a href="#programme">Programme</a>
+    <a href="#comment">Comment ça marche</a>
+    <a href="#contact">Contact</a>
+    <a href="#admin" class="nav-admin">Organisateurs</a>
+  </nav>
+</header>
+
+<div id="demo-banner" class="demo-banner" hidden>
+  Mode démo : les préinscriptions restent dans ce navigateur. Branchez Supabase dans <code>config.js</code> pour la mise en ligne.
+</div>
+
+<!-- ===================== SITE PUBLIC ===================== -->
+<main id="public">
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Bordeaux · Randonnée · Vélo · Trail</p>
+      <h1>C'est l'histoire de personnes qui s'aident pour que personne ne cède.</h1>
+      <p class="lead">Personnes en situation de handicap ou atteintes de maladie chronique, et coéquipiers valides : on part ensemble, dans le même groupe, chacun à son rythme. Les sorties sont encadrées par des professionnels de l'activité physique adaptée.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#programme">Voir le programme 2027</a>
+        <a class="btn btn-ghost" id="lien-adhesion-hero" target="_blank" rel="noopener">Adhérer à l'association</a>
+      </div>
+    </div>
+    <dl class="stats">
+      <div><dt>23</dt><dd>sorties en 2026</dd></div>
+      <div><dt>400+</dt><dd>personnes accompagnées</dd></div>
+      <div><dt>40 %</dt><dd>en situation de handicap ou en ALD</dd></div>
+      <div><dt>10 à 93</dt><dd>ans</dd></div>
+    </dl>
+  </section>
+
+  <section id="programme" class="section">
+    <div class="section-head">
+      <h2>Programme 2027</h2>
+      <p>Cochez une ou plusieurs sorties, puis remplissez une seule fois le formulaire de préinscription. Places limitées.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filtrer les sorties">
+      <button class="chip active" data-filter="all">Tout</button>
+      <button class="chip" data-filter="apas">Sorties APAS</button>
+      <button class="chip" data-filter="partenaire">Événements partenaires</button>
+    </div>
+    <p class="legend"><span class="tag tag-partenaire">Partenaire</span> L'association participe à ces événements mais ne les organise pas.</p>
+
+    <div id="liste-sorties" class="months"></div>
+  </section>
+
+  <section id="comment" class="section section-alt">
+    <div class="section-head"><h2>Comment participer ?</h2></div>
+    <ol class="steps">
+      <li><strong>Vérifiez vos disponibilités</strong> pour la ou les dates choisies.</li>
+      <li><strong>Préinscrivez-vous ici</strong> (ou par mail, téléphone, Instagram).</li>
+      <li><strong>Attendez la réponse</strong> de l'association : elle vous confirme votre place.</li>
+      <li><strong>Soyez adhérent·e</strong> le jour de la sortie (<a id="lien-adhesion-steps" target="_blank" rel="noopener">adhésion sur HelloAsso</a>).</li>
+      <li><strong>Partagez le moment</strong> dans la joie, la bonne humeur et le respect.</li>
+    </ol>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="section-head"><h2>Contact</h2></div>
+    <div class="contact-grid">
+      <a id="c-mail" class="contact-card"><span>Mail</span><strong></strong></a>
+      <a id="c-tel" class="contact-card"><span>Téléphone</span><strong></strong></a>
+      <a id="c-insta" class="contact-card" target="_blank" rel="noopener"><span>Instagram</span><strong></strong></a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>APAS de Velours · association loi 1901 · Bordeaux (Gironde)</p>
+  </footer>
+
+  <!-- Barre de sélection -->
+  <div id="selection-bar" class="selection-bar" hidden>
+    <span id="selection-count"></span>
+    <button class="btn btn-primary" id="btn-continuer">Me préinscrire</button>
+  </div>
+</main>
+
+<!-- ===================== FORMULAIRE ===================== -->
+<dialog id="dlg-inscription" class="dialog">
+  <form id="form-inscription" method="dialog" novalidate>
+    <header class="dlg-head">
+      <h2>Préinscription</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fermer">×</button>
+    </header>
+
+    <div class="dlg-body">
+      <div class="recap">
+        <p class="recap-title">Sorties choisies</p>
+        <ul id="recap-sorties"></ul>
+      </div>
+
+      <fieldset>
+        <legend>Je viens en tant que</legend>
+        <div class="radio-cards">
+          <label><input type="radio" name="role" value="accompagne" required><span><strong>Personne accompagnée</strong><small>handicap, maladie chronique, ALD…</small></span></label>
+          <label><input type="radio" name="role" value="coequipier"><span><strong>Coéquipier·e</strong><small>je pousse, je guide, j'accompagne</small></span></label>
+          <label><input type="radio" name="role" value="benevole"><span><strong>Bénévole</strong><small>logistique, photo, ravitaillement…</small></span></label>
+        </div>
+      </fieldset>
+
+      <div class="grid2">
+        <label>Prénom<input name="prenom" required autocomplete="given-name"></label>
+        <label>Nom<input name="nom" required autocomplete="family-name"></label>
+        <label>Email<input type="email" name="email" required autocomplete="email"></label>
+        <label>Téléphone<input type="tel" name="telephone" required autocomplete="tel" pattern="[0-9 +.\(\)\-]{8,}"></label>
+      </div>
+
+      <div id="bloc-accompagne" hidden>
+        <label>Matériel souhaité
+          <select name="materiel">
+            <option value="">Je ne sais pas encore</option>
+            <option>Aucun, je marche ou je roule seul·e</option>
+            <option>Joëlette</option>
+            <option>Fauteuil de randonnée</option>
+            <option>Mon fauteuil roulant</option>
+            <option>Autre (préciser ci-dessous)</option>
+          </select>
+        </label>
+      </div>
+
+      <label>Ce qu'il est utile que l'équipe sache <span class="opt">(facultatif)</span>
+        <textarea name="besoins" rows="3" placeholder="Fatigabilité, aide au transfert, allergie, besoin de pauses… Indiquez seulement ce qui sert à préparer la sortie."></textarea>
+      </label>
+
+      <div class="grid2">
+        <label>Contact en cas d'urgence<input name="urgence_nom" required placeholder="Nom et lien (ex. : Marie, sœur)"></label>
+        <label>Téléphone du contact<input type="tel" name="urgence_tel" required pattern="[0-9 +.\(\)\-]{8,}"></label>
+      </div>
+
+      <fieldset>
+        <legend>Adhésion 2027</legend>
+        <div class="radio-inline">
+          <label><input type="radio" name="adherent" value="oui" required> Je suis déjà adhérent·e</label>
+          <label><input type="radio" name="adherent" value="non"> Pas encore</label>
+        </div>
+        <p class="hint" id="hint-adhesion" hidden>L'adhésion est obligatoire le jour de la sortie. Vous pourrez la régler sur <a id="lien-adhesion-form" target="_blank" rel="noopener">HelloAsso</a> une fois votre place confirmée.</p>
+      </fieldset>
+
+      <label>Un message pour l'équipe ? <span class="opt">(facultatif)</span>
+        <textarea name="message" rows="2" placeholder="Covoiturage, venue avec un proche, question…"></textarea>
+      </label>
+
+      <label class="check"><input type="checkbox" name="mineur"> La personne inscrite est mineure : je suis son représentant légal et je remplis le formulaire pour elle.</label>
+      <label class="check"><input type="checkbox" name="photo" checked> J'accepte d'apparaître sur les photos partagées par l'association.</label>
+      <label class="check"><input type="checkbox" name="rgpd" required> J'accepte que l'association conserve ces informations pour organiser les sorties. Elles ne sont pas transmises à des tiers.</label>
+
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+    </div>
+
+    <footer class="dlg-foot">
+      <button type="button" class="btn btn-ghost-dark" data-close>Annuler</button>
+      <button type="submit" class="btn btn-primary" id="btn-envoyer">Envoyer ma préinscription</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="dlg-merci" class="dialog dialog-small">
+  <div class="dlg-body center">
+    <p class="big-check" aria-hidden="true">✓</p>
+    <h2>Préinscription envoyée</h2>
+    <p id="merci-texte"></p>
+    <p>L'association revient vers vous pour confirmer votre place. Pensez à être adhérent·e le jour J.</p>
+    <button class="btn btn-primary" data-close>Fermer</button>
+  </div>
+</dialog>
+
+<!-- ===================== ESPACE ORGANISATEURS ===================== -->
+<main id="admin" hidden>
+  <section class="section">
+    <div id="admin-login" class="login-box" hidden>
+      <h2>Espace organisateurs</h2>
+      <p>Connectez-vous avec le compte créé pour le bureau dans Supabase.</p>
+      <form id="form-login">
+        <label>Email<input type="email" name="email" required autocomplete="username"></label>
+        <label>Mot de passe<input type="password" name="password" required autocomplete="current-password"></label>
+        <p class="form-error" id="login-error" hidden></p>
+        <button class="btn btn-primary" type="submit">Se connecter</button>
+      </form>
+    </div>
+
+    <div id="admin-app" hidden>
+      <div class="admin-head">
+        <h2>Espace organisateurs</h2>
+        <div class="admin-actions">
+          <button class="btn btn-ghost-dark" id="btn-export">Exporter (CSV)</button>
+          <button class="btn btn-ghost-dark" id="btn-nouvelle">+ Nouvelle sortie</button>
+          <button class="btn btn-ghost-dark" id="btn-logout">Déconnexion</button>
+        </div>
+      </div>
+
+      <div class="admin-layout">
+        <aside>
+          <ul id="admin-sorties" class="admin-list"></ul>
+        </aside>
+        <div id="admin-detail" class="admin-detail">
+          <p class="muted">Choisissez une sortie à gauche.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg-sortie" class="dialog">
+  <form id="form-sortie" method="dialog">
+    <header class="dlg-head">
+      <h2 id="dlg-sortie-titre">Sortie</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fermer">×</button>
+    </header>
+    <div class="dlg-body">
+      <input type="hidden" name="id">
+      <label>Titre<input name="titre" required></label>
+      <div class="grid2">
+        <label>Date de début<input type="date" name="date_debut"></label>
+        <label>Date de fin <span class="opt">(si plusieurs jours)</span><input type="date" name="date_fin"></label>
+        <label>Mois (si la date n'est pas encore fixée)<input type="month" name="mois"></label>
+        <label>Lieu<input name="lieu"></label>
+        <label>Type
+          <select name="type"><option value="apas">Sortie APAS</option><option value="partenaire">Événement partenaire</option></select>
+        </label>
+        <label>Activité<input name="activite" placeholder="Rando, vélo, trail, course…"></label>
+        <label>Places maximum <span class="opt">(vide = non fixé)</span><input type="number" min="1" name="places_max"></label>
+        <label class="check check-inline"><input type="checkbox" name="ouverte" checked> Préinscriptions ouvertes</label>
+      </div>
+      <label>Description<textarea name="description" rows="3"></textarea></label>
+    </div>
+    <footer class="dlg-foot">
+      <button type="button" class="btn btn-danger" id="btn-supprimer-sortie">Supprimer</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-ghost-dark" data-close>Annuler</button>
+      <button type="submit" class="btn btn-primary">Enregistrer</button>
+    </footer>
+  </form>
+</dialog>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
