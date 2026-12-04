@@ -139,7 +139,10 @@ function remplirContacts() {
   ["lien-adhesion-hero", "lien-adhesion-steps", "lien-adhesion-form"].forEach(id => { const a = document.getElementById(id); if (a) a.href = c.adhesion || "#"; });
   $("#c-mail").href = "mailto:" + c.email; $("#c-mail strong").textContent = c.email;
   $("#c-tel").href = "tel:" + (c.telephone || "").replace(/\s/g, ""); $("#c-tel strong").textContent = c.telephone;
-  $("#c-insta").href = "https://www.instagram.com/" + c.instagram + "/"; $("#c-insta strong").textContent = "@" + c.instagram;
+  const insta = "https://www.instagram.com/" + c.instagram + "/";
+  $("#c-insta").href = insta; $("#c-insta strong").textContent = "@" + c.instagram;
+  $$(".lien-insta").forEach(a => a.href = insta);
+  $$(".insta-handle").forEach(s => s.textContent = c.instagram);
 }
 
 // ---------- programme public ----------

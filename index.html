@@ -11,6 +11,10 @@
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ico-insta" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.2.8-.4.4-.6.7-.8 1.2-.2.4-.3 1-.4 2.1C2.7 9.8 2.7 10.2 2.7 12s0 2.2.1 3.4c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.2.4.4.7.6 1.2.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.2-.8.4-.4.6-.7.8-1.2.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.2-.4-.4-.7-.6-1.2-.8-.4-.2-1-.3-2.1-.4C15.5 4 15.1 4 12 4zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2zm6.2-8.2a1.1 1.1 0 1 1-2.3 0 1.1 1.1 0 0 1 2.3 0z"/></symbol>
+</svg>
+
 <header class="topbar">
   <a href="#" class="brand" data-nav="accueil">
     <span class="brand-mark" aria-hidden="true">▲</span>
@@ -20,6 +24,7 @@
     <a href="#programme">Programme</a>
     <a href="#comment">Comment ça marche</a>
     <a href="#contact">Contact</a>
+    <a class="nav-insta lien-insta" target="_blank" rel="noopener" aria-label="Instagram de l'association"><svg class="ico"><use href="#ico-insta"/></svg><span>Instagram</span></a>
     <a href="#admin" class="nav-admin">Organisateurs</a>
   </nav>
 </header>
@@ -38,6 +43,7 @@
       <div class="hero-cta">
         <a class="btn btn-primary" href="#programme">Voir le programme 2027</a>
         <a class="btn btn-ghost" id="lien-adhesion-hero" target="_blank" rel="noopener">Adhérer à l'association</a>
+        <a class="btn btn-ghost lien-insta" target="_blank" rel="noopener"><svg class="ico"><use href="#ico-insta"/></svg>Nos aventures en photos</a>
       </div>
     </div>
     <dl class="stats">
@@ -46,6 +52,44 @@
       <div><dt>40 %</dt><dd>en situation de handicap ou en ALD</dd></div>
       <div><dt>10 à 93</dt><dd>ans</dd></div>
     </dl>
+  </section>
+
+  <section id="aventures" class="section section-photos">
+    <div class="section-head">
+      <h2>Ils en parlent mieux que nous</h2>
+      <p>Joëlette dans les Pyrénées, marathon du Médoc, randonnée au Pays basque : quelques moments partagés en 2026.</p>
+    </div>
+
+    <div class="temoignages">
+      <figure>
+        <blockquote>« Tous les plaisirs de la randonnée que je croyais perdus à jamais. »</blockquote>
+        <figcaption>Mont Errebi, Espelette · août 2026</figcaption>
+      </figure>
+      <figure>
+        <blockquote>« De la solidarité, de l'entraide, de la joie, et ça fait chaud au cœur. »</blockquote>
+        <figcaption>Béné · course en joëlette, Vielle-Aure</figcaption>
+      </figure>
+      <figure>
+        <blockquote>« Toujours que du bonheur quand je participe aux sorties. »</blockquote>
+        <figcaption>Rando des châteaux de Margaux · octobre 2026</figcaption>
+      </figure>
+    </div>
+
+    <div class="insta-grid">
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DbjH5oWjY0K/" data-instgrm-version="14">
+        <a href="https://www.instagram.com/p/DbjH5oWjY0K/" target="_blank" rel="noopener">Mont Errebi – Espelette, sur Instagram</a>
+      </blockquote>
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DcgsTJBDS6k/" data-instgrm-version="14">
+        <a href="https://www.instagram.com/p/DcgsTJBDS6k/" target="_blank" rel="noopener">Course en joëlette sur le Grand Raid des Pyrénées, sur Instagram</a>
+      </blockquote>
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DdEsg5aCGGU/" data-instgrm-version="14">
+        <a href="https://www.instagram.com/p/DdEsg5aCGGU/" target="_blank" rel="noopener">Marathon du Médoc, sur Instagram</a>
+      </blockquote>
+    </div>
+
+    <div class="insta-cta">
+      <a class="btn btn-insta lien-insta" target="_blank" rel="noopener"><svg class="ico"><use href="#ico-insta"/></svg>Suivre @<span class="insta-handle"></span> sur Instagram</a>
+    </div>
   </section>
 
   <section id="programme" class="section">
@@ -85,6 +129,7 @@
   </section>
 
   <footer class="footer">
+    <p><a class="lien-insta footer-insta" target="_blank" rel="noopener"><svg class="ico"><use href="#ico-insta"/></svg>Suivez nos aventures sur Instagram</a></p>
     <p>APAS de Velours · association loi 1901 · Bordeaux (Gironde)</p>
   </footer>
 
@@ -180,7 +225,11 @@
     <h2>Préinscription envoyée</h2>
     <p id="merci-texte"></p>
     <p>L'association revient vers vous pour confirmer votre place. Pensez à être adhérent·e le jour J.</p>
-    <button class="btn btn-primary" data-close>Fermer</button>
+    <p>En attendant, retrouvez les photos des dernières sorties sur Instagram.</p>
+    <div class="merci-actions">
+      <a class="btn btn-insta lien-insta" target="_blank" rel="noopener"><svg class="ico"><use href="#ico-insta"/></svg>Voir Instagram</a>
+      <button class="btn btn-ghost-dark" data-close>Fermer</button>
+    </div>
   </div>
 </dialog>
 
@@ -255,5 +304,6 @@
 <script src="config.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>

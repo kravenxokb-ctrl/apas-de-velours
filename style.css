@@ -159,6 +159,30 @@ fieldset.invalid legend{color:var(--ko)}
 .hint{margin:0;font-size:14px;color:var(--muted)}
 .form-error{margin:0;color:var(--ko);font-weight:700}
 
+/* Instagram */
+.ico{width:18px;height:18px;flex:none}
+.nav-insta{display:inline-flex;align-items:center;gap:6px}
+.btn-insta{background:linear-gradient(45deg,#f09433,#e6683c 30%,#dc2743 55%,#bc1888 85%);color:#fff}
+.btn-insta:hover{filter:brightness(1.08)}
+.footer-insta{display:inline-flex;align-items:center;gap:8px;color:#fff;font-family:Montserrat,sans-serif;font-weight:700;text-decoration:none;font-size:16px}
+.footer-insta:hover{color:var(--orange-clair)}
+.merci-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.merci-actions .btn{margin-top:0}
+@media (max-width:640px){.nav-insta span{display:none}}
+
+/* Section photos */
+.section-photos{background:linear-gradient(180deg,var(--sapin) 0,#2f3a33 100%);color:#fff}
+.section-photos .section-head h2{color:#fff}
+.section-photos .section-head p{color:#d8d2c8}
+.temoignages{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:0 0 32px}
+.temoignages figure{margin:0;padding:20px 22px;border-left:4px solid var(--orange);background:#ffffff0d;border-radius:0 var(--rayon) var(--rayon) 0}
+.temoignages blockquote{margin:0 0 10px;font-size:19px;font-style:italic;line-height:1.4}
+.temoignages figcaption{font-size:14px;color:var(--orange-clair);font-family:Montserrat,sans-serif;font-weight:600}
+.insta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
+.insta-grid .instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:none!important;background:#fff;border-radius:var(--rayon)!important}
+.insta-grid .instagram-media>a{display:block;padding:24px;color:var(--brun)}
+.insta-cta{text-align:center;margin-top:32px}
+
 /* Admin */
 .login-box{max-width:420px;margin:0 auto;display:grid;gap:12px}
 .login-box form{display:grid;gap:14px}
