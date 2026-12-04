@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>APAS de Velours – Sorties et préinscriptions</title>
 <meta name="description" content="APAS de Velours, association bordelaise de randonnée, vélo et trail inclusifs. Programme des sorties et préinscription en ligne.">
+<link rel="icon" href="images/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -17,7 +18,7 @@
 
 <header class="topbar">
   <a href="#" class="brand" data-nav="accueil">
-    <span class="brand-mark" aria-hidden="true">▲</span>
+    <img class="brand-logo" src="images/logo.jpg" alt="" width="40" height="40">
     <span>APAS <em>de</em> Velours</span>
   </a>
   <nav>
@@ -25,7 +26,7 @@
     <a href="#comment">Comment ça marche</a>
     <a href="#contact">Contact</a>
     <a class="nav-insta lien-insta" target="_blank" rel="noopener" aria-label="Instagram de l'association"><svg class="ico"><use href="#ico-insta"/></svg><span>Instagram</span></a>
-    <a href="#admin" class="nav-admin">Organisateurs</a>
+    <a href="#admin" class="nav-admin" id="nav-admin" hidden>Organisateurs</a>
   </nav>
 </header>
 
@@ -37,6 +38,7 @@
 <main id="public">
   <section class="hero">
     <div class="hero-inner">
+      <img class="hero-logo" src="images/logo.jpg" alt="Logo APAS de Velours : s'aider pour ne pas céder" width="120" height="120">
       <p class="eyebrow">Bordeaux · Randonnée · Vélo · Trail</p>
       <h1>C'est l'histoire de personnes qui s'aident pour que personne ne cède.</h1>
       <p class="lead">Personnes en situation de handicap ou atteintes de maladie chronique, et coéquipiers valides : on part ensemble, dans le même groupe, chacun à son rythme. Les sorties sont encadrées par des professionnels de l'activité physique adaptée.</p>
@@ -131,6 +133,7 @@
   <footer class="footer">
     <p><a class="lien-insta footer-insta" target="_blank" rel="noopener"><svg class="ico"><use href="#ico-insta"/></svg>Suivez nos aventures sur Instagram</a></p>
     <p>APAS de Velours · association loi 1901 · Bordeaux (Gironde)</p>
+    <p><a href="#admin" class="footer-admin">Accès organisateurs</a></p>
   </footer>
 
   <!-- Barre de sélection -->
@@ -219,6 +222,24 @@
   </form>
 </dialog>
 
+<dialog id="dlg-detail" class="dialog">
+  <div class="dlg-wrap">
+    <header class="dlg-head">
+      <div>
+        <p class="card-date" id="detail-date"></p>
+        <h2 id="detail-titre"></h2>
+      </div>
+      <button type="button" class="icon-btn" data-close aria-label="Fermer">×</button>
+    </header>
+    <div class="dlg-body" id="detail-body"></div>
+    <footer class="dlg-foot">
+      <a class="btn btn-ghost-dark" id="detail-carte" target="_blank" rel="noopener">Voir sur la carte</a>
+      <span class="spacer"></span>
+      <button type="button" class="btn btn-primary" id="detail-choisir">Choisir cette sortie</button>
+    </footer>
+  </div>
+</dialog>
+
 <dialog id="dlg-merci" class="dialog dialog-small">
   <div class="dlg-body center">
     <p class="big-check" aria-hidden="true">✓</p>
@@ -289,6 +310,12 @@
         <label>Activité<input name="activite" placeholder="Rando, vélo, trail, course…"></label>
         <label>Places maximum <span class="opt">(vide = non fixé)</span><input type="number" min="1" name="places_max"></label>
         <label class="check check-inline"><input type="checkbox" name="ouverte" checked> Préinscriptions ouvertes</label>
+        <label>Rendez-vous<input name="rendez_vous" placeholder="Parking de…, covoiturage depuis Bordeaux…"></label>
+        <label>Horaires<input name="horaires" placeholder="Départ 9 h, retour vers 17 h"></label>
+        <label>Distance / dénivelé<input name="distance" placeholder="12 km · 400 m D+"></label>
+        <label>Niveau<input name="niveau" placeholder="Accessible à tous, sportif…"></label>
+        <label>Tarif<input name="tarif" placeholder="Gratuit pour les adhérents, 15 € le dossard…"></label>
+        <label>Lien utile <span class="opt">(site de la course…)</span><input type="url" name="lien" placeholder="https://"></label>
       </div>
       <label>Description<textarea name="description" rows="3"></textarea></label>
     </div>

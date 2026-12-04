@@ -5,7 +5,7 @@ Site statique (HTML/CSS/JS, sans installation) :
 - **Accueil** : présentation, chiffres 2026, bouton d'adhésion HelloAsso.
 - **Programme 2027** : repris de l'affiche Instagram, filtre « Sorties APAS / Partenaires », places restantes.
 - **Préinscription** : on coche une ou plusieurs sorties, puis on remplit un seul formulaire.
-- **Espace organisateurs** (`#admin`) : liste des préinscrits par sortie, statut (à traiter / confirmée / liste d'attente / refusée), ajout et modification des sorties, export CSV pour Excel.
+- **Espace organisateurs** : lien discret « Accès organisateurs » en bas de page, ou adresse du site suivie de `#admin`. Le lien « Organisateurs » n'apparaît dans le menu qu'une fois connecté. On y voit la liste des préinscrits par sortie, statut (à traiter / confirmée / liste d'attente / refusée), ajout et modification des sorties, export CSV pour Excel.
 
 ## Fichiers
 

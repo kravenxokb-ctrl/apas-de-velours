@@ -10,6 +10,7 @@ const STATUTS = {
   liste_attente: "Liste d'attente",
   refusee: "Refusée / annulée"
 };
+const CHAMPS_DETAIL = ["rendez_vous", "horaires", "distance", "niveau", "tarif", "lien"];
 const ROLES = { accompagne: "Personne accompagnée", coequipier: "Coéquipier·e", benevole: "Bénévole" };
 
 // ---------- utilitaires ----------
@@ -188,11 +189,57 @@ function carte(s) {
       ${s.activite ? `<span class="tag">${esc(s.activite)}</span>` : ""}
     </div>
     ${s.description ? `<p class="desc">${esc(s.description)}</p>` : ""}
+    <button type="button" class="link-detail" data-detail="${esc(s.id)}">+ de détails</button>
     <div class="card-foot">
       <span class="places ${cls}">${placesTxt}</span>
       ${s.ouverte ? `<label class="select-toggle"><input type="checkbox" data-select="${esc(s.id)}" ${sel ? "checked" : ""}> ${sel ? "Choisie" : "Choisir"}</label>` : ""}
     </div>
   </article>`;
+}
+
+// ---------- fiche détaillée ----------
+const TEXTE_TYPE = {
+  apas: "Sortie organisée par APAS de Velours et encadrée par des professionnels de l'activité physique adaptée. Personnes en situation de handicap et coéquipiers valides partent dans le même groupe, chacun à son rythme. Joëlettes et fauteuils de randonnée sont prévus selon les besoins.",
+  partenaire: "Événement organisé par un partenaire : APAS de Velours y participe en équipe, avec joëlettes et coéquipiers. L'inscription à l'équipe APAS passe par la préinscription sur ce site ; un dossard peut être à régler auprès de l'organisateur."
+};
+
+function ouvrirDetail(id) {
+  const s = sorties.find(x => x.id === id);
+  if (!s) return;
+  const r = restantes(s);
+  const ligne = (label, val) => val ? `<div><dt>${label}</dt><dd>${esc(val)}</dd></div>` : "";
+  const placesTxt = !s.ouverte ? "Préinscriptions fermées" : r === 0 ? "Complet · liste d'attente possible" : r !== null ? `${r} place${r > 1 ? "s" : ""} restante${r > 1 ? "s" : ""} sur ${s.places_max}` : "Places limitées";
+  $("#detail-date").textContent = libelleDate(s) + (s.mois && !s.date_debut ? " · " + fmtMois(s.mois) : "");
+  $("#detail-titre").textContent = s.titre;
+  $("#detail-body").innerHTML = `
+    <div class="tags">
+      ${s.type === "partenaire" ? '<span class="tag tag-partenaire">Événement partenaire</span>' : '<span class="tag">Sortie APAS</span>'}
+      ${s.activite ? `<span class="tag">${esc(s.activite)}</span>` : ""}
+    </div>
+    ${s.description ? `<p class="detail-desc">${esc(s.description)}</p>` : ""}
+    <dl class="detail-infos">
+      ${ligne("Lieu", s.lieu)}
+      ${ligne("Rendez-vous", s.rendez_vous)}
+      ${ligne("Horaires", s.horaires)}
+      ${ligne("Distance", s.distance)}
+      ${ligne("Niveau", s.niveau)}
+      ${ligne("Tarif", s.tarif)}
+      ${ligne("Places", placesTxt)}
+    </dl>
+    <p class="detail-type">${TEXTE_TYPE[s.type] || ""}</p>
+    ${s.lien && /^https?:\/\//i.test(s.lien) ? `<p><a href="${esc(s.lien)}" target="_blank" rel="noopener">Site de l'événement ↗</a></p>` : ""}
+    <p class="hint">Les détails pratiques (rendez-vous, covoiturage, matériel) sont confirmés par l'association avec votre place. Une question ? <a href="mailto:${esc(CFG.contact?.email)}">${esc(CFG.contact?.email)}</a></p>`;
+  const q = [s.lieu || s.titre, s.lieu ? "" : "France"].filter(Boolean).join(" ");
+  $("#detail-carte").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  const btn = $("#detail-choisir");
+  btn.hidden = !s.ouverte;
+  btn.textContent = selection.has(s.id) ? "Sortie déjà choisie · me préinscrire" : "Choisir cette sortie";
+  btn.onclick = () => {
+    selection.add(s.id);
+    $("#dlg-detail").close();
+    rendreProgramme(); majBarre(); ouvrirFormulaire();
+  };
+  $("#dlg-detail").showModal();
 }
 
 function majBarre() {
@@ -271,7 +318,12 @@ async function envoyer(e) {
 let inscriptions = [];
 let sortieActive = null;
 
+async function majNavAdmin() {
+  $("#nav-admin").hidden = MODE_DEMO || !(await DB.estConnecte());
+}
+
 async function afficherAdmin() {
+  majNavAdmin();
   if (!(await DB.estConnecte())) { $("#admin-login").hidden = false; $("#admin-app").hidden = true; return; }
   $("#admin-login").hidden = true; $("#admin-app").hidden = false;
   $("#btn-logout").hidden = MODE_DEMO;
@@ -342,7 +394,7 @@ function ouvrirSortie(s) {
   $("#dlg-sortie-titre").textContent = s ? "Modifier la sortie" : "Nouvelle sortie";
   $("#btn-supprimer-sortie").hidden = !s;
   const v = s || { type: "apas", ouverte: true };
-  for (const k of ["id", "titre", "date_debut", "date_fin", "mois", "lieu", "type", "activite", "places_max", "description"]) f[k].value = v[k] ?? "";
+  for (const k of ["id", "titre", "date_debut", "date_fin", "mois", "lieu", "type", "activite", "places_max", "description", ...CHAMPS_DETAIL]) f[k].value = v[k] ?? "";
   f.ouverte.checked = v.ouverte !== false;
   $("#dlg-sortie").showModal();
 }
@@ -358,6 +410,8 @@ async function enregistrerSortie(e) {
     places_max: f.places_max.value ? Number(f.places_max.value) : null,
     description: f.description.value.trim() || null, ouverte: f.ouverte.checked
   };
+  for (const k of CHAMPS_DETAIL) s[k] = f[k].value.trim() || null;
+  if (s.lien && !/^https?:\/\//i.test(s.lien)) { f.lien.classList.add("invalid"); return; }
   if (!s.titre) { f.titre.classList.add("invalid"); return; }
   try { await DB.enregistrerSortie(s); $("#dlg-sortie").close(); await afficherAdmin(); }
   catch (err) { alert("Enregistrement impossible : " + err.message); }
@@ -394,6 +448,8 @@ document.addEventListener("click", async (e) => {
   if (chip) { $$(".chip").forEach(c => c.classList.toggle("active", c === chip)); filtre = chip.dataset.filter; rendreProgramme(); }
   const b = t.closest("[data-sortie]");
   if (b) { sortieActive = b.dataset.sortie; rendreListeAdmin(); rendreDetail(); }
+  const det = t.closest("[data-detail]");
+  if (det) ouvrirDetail(det.dataset.detail);
   const ed = t.closest("[data-edit]");
   if (ed) ouvrirSortie(sorties.find(s => s.id === ed.dataset.edit));
   if (t.closest('[data-nav="accueil"]')) { e.preventDefault(); history.pushState("", "", location.pathname); route(); window.scrollTo(0, 0); }
@@ -438,6 +494,7 @@ window.addEventListener("hashchange", () => { if (location.hash === "#admin" || 
 // ---------- démarrage ----------
 $("#demo-banner").hidden = !MODE_DEMO;
 remplirContacts();
+majNavAdmin();
 route().catch(err => {
   console.error(err);
   $("#liste-sorties").innerHTML = '<p class="empty">Le programme n’a pas pu être chargé. Réessayez dans un instant.</p>';
