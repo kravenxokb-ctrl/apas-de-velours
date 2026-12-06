@@ -199,7 +199,7 @@ function carte(s) {
 
 // ---------- fiche détaillée ----------
 const TEXTE_TYPE = {
-  apas: "Sortie organisée par APAS de Velours et encadrée par des professionnels de l'activité physique adaptée. Personnes en situation de handicap et coéquipiers valides partent dans le même groupe, chacun à son rythme. Joëlettes et fauteuils de randonnée sont prévus selon les besoins.",
+  apas: "Sortie organisée par APAS de Velours et encadrée par des professionnels de l'activité physique adaptée. Personnes en situation de handicap et coéquipiers valides partent dans le même groupe, chacun à son rythme. Joëlettes et fauteuils de randonnée sont prévus selon les besoins. Pique-nique offert par Coumé Vai ; départ de Bordeaux en covoiturage ou rendez-vous sur place. Adhésion, inscription et signature du règlement intérieur obligatoires. L'association peut annuler la sortie en cas de mauvaise météo.",
   partenaire: "Événement organisé par un partenaire : APAS de Velours y participe en équipe, avec joëlettes et coéquipiers. L'inscription à l'équipe APAS passe par la préinscription sur ce site ; un dossard peut être à régler auprès de l'organisateur."
 };
 
