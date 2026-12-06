@@ -235,10 +235,11 @@ td select{padding:6px 8px;font-size:14px;width:auto}
 .muted{color:var(--muted)}
 details.more summary{cursor:pointer;color:var(--orange-fonce);font-size:14px}
 
-/* Téléphone : bouton Instagram sur une ligne de texte, et seulement le post le mieux affiché
-   (Instagram coupe mal les posts publiés à plusieurs comptes sur petit écran). */
+/* Bouton Instagram en une phrase. Posts : 1 à 3 sur ordinateur ; sur téléphone 3 à 5,
+   car Instagram affiche mal les posts 1 et 2 sur petit écran. */
 .insta-cta .btn{max-width:100%;text-align:center;justify-content:center}
 @media (max-width:640px){
   .insta-grid{grid-template-columns:1fr}
   .insta-grid>:nth-child(-n+2){display:none!important}
 }
+@media (min-width:641px){.insta-grid>:nth-child(n+4){display:none!important}}
