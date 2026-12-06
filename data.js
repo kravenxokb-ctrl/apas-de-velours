@@ -2,7 +2,13 @@
 // Sert en mode démo et pour remplir la base Supabase (voir supabase.sql).
 // type : "apas" = sortie organisée par l'association, "partenaire" = événement marqué * sur l'affiche.
 window.APAS_PROGRAMME = [
-  { id: "s01", titre: "La Rochelle", date_debut: "2027-01-24", type: "apas" },
+  { id: "s01", titre: "La Rochelle", lieu: "La Rochelle", date_debut: "2027-01-23", type: "apas", activite: "Balade",
+    description: "La belle cité chargée d'histoire et de douceur d'y vivre. Boucle à travers différents parcs rochelais et le long du littoral, vue sur les tours et les bateaux, avec une visite en bateau vers Fort Boyard.",
+    rendez_vous: "Parking de l'esplanade des Parcs (départ de Bordeaux en covoiturage ou rendez-vous sur place)",
+    horaires: "Départ conseillé 10 h · pique-nique vue sur les tours · retour prévu vers 18 h au parking",
+    distance: "Boucle de 8 km · dénivelé quasi nul · journée complète",
+    niveau: "Facile · accessible aux joëlettes et fauteuils roulants",
+    tarif: "À définir selon le nombre de participants · tour en bateau facultatif en supplément · pique-nique offert par Coumé Vai" },
   { id: "s02", titre: "Vieux-Boucau", date_debut: "2027-02-27", type: "apas" },
   { id: "s03", titre: "Dune du Pilat", date_debut: "2027-02-28", type: "apas" },
   { id: "s04", titre: "Île de Ré à vélo", date_debut: "2027-03-20", type: "apas", activite: "Vélo" },

@@ -76,7 +76,7 @@ grant execute on function public.places_prises() to anon, authenticated;
 
 -- Programme 2027 (affiche Instagram du 22/11/2026). À lancer une seule fois.
 insert into public.sorties (titre, date_debut, date_fin, mois, lieu, type, activite, description) values
- ('La Rochelle',                              '2027-01-24', null, null, null, 'apas', null, null),
+ ('La Rochelle',                              '2027-01-23', null, null, null, 'apas', null, null),
  ('Vieux-Boucau',                             '2027-02-27', null, null, null, 'apas', null, null),
  ('Dune du Pilat',                            '2027-02-28', null, null, null, 'apas', null, null),
  ('Île de Ré à vélo',                         '2027-03-20', null, null, null, 'apas', 'Vélo', null),
