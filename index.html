@@ -8,7 +8,7 @@
 <link rel="icon" href="images/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261206b">
+<link rel="stylesheet" href="style.css?v=20261206c">
 </head>
 <body>
 
@@ -181,44 +181,12 @@
         <label>Téléphone<input type="tel" name="telephone" required autocomplete="tel" pattern="[0-9 +.\(\)\-]{8,}"></label>
       </div>
 
-      <div id="bloc-accompagne" hidden>
-        <label>Matériel souhaité
-          <select name="materiel">
-            <option value="">Je ne sais pas encore</option>
-            <option>Aucun, je marche ou je roule seul·e</option>
-            <option>Joëlette</option>
-            <option>Fauteuil de randonnée</option>
-            <option>Mon fauteuil roulant</option>
-            <option>Autre (préciser ci-dessous)</option>
-          </select>
-        </label>
-      </div>
-
-      <label>Ce qu'il est utile que l'équipe sache <span class="opt">(facultatif)</span>
-        <textarea name="besoins" rows="3" placeholder="Fatigabilité, aide au transfert, allergie, besoin de pauses… Indiquez seulement ce qui sert à préparer la sortie."></textarea>
-      </label>
-
-      <div class="grid2">
-        <label>Contact en cas d'urgence<input name="urgence_nom" required placeholder="Nom et lien (ex. : Marie, sœur)"></label>
-        <label>Téléphone du contact<input type="tel" name="urgence_tel" required pattern="[0-9 +.\(\)\-]{8,}"></label>
-      </div>
-
-      <fieldset>
-        <legend>Adhésion 2027</legend>
-        <div class="radio-inline">
-          <label><input type="radio" name="adherent" value="oui" required> Je suis déjà adhérent·e</label>
-          <label><input type="radio" name="adherent" value="non"> Pas encore</label>
-        </div>
-        <p class="hint" id="hint-adhesion" hidden>L'adhésion est obligatoire le jour de la sortie. Vous pourrez la régler sur <a id="lien-adhesion-form" target="_blank" rel="noopener">HelloAsso</a> une fois votre place confirmée.</p>
-      </fieldset>
-
       <label>Un message pour l'équipe ? <span class="opt">(facultatif)</span>
-        <textarea name="message" rows="2" placeholder="Covoiturage, venue avec un proche, question…"></textarea>
+        <textarea name="message" rows="2" placeholder="Besoin d'une joëlette, covoiturage, question…"></textarea>
       </label>
 
-      <label class="check"><input type="checkbox" name="mineur"> La personne inscrite est mineure : je suis son représentant légal et je remplis le formulaire pour elle.</label>
-      <label class="check"><input type="checkbox" name="photo" checked> J'accepte d'apparaître sur les photos partagées par l'association.</label>
-      <label class="check"><input type="checkbox" name="rgpd" required> J'accepte que l'association conserve ces informations pour organiser les sorties. Elles ne sont pas transmises à des tiers.</label>
+      <label class="check"><input type="checkbox" name="rgpd" required> J'accepte que l'association conserve ces informations pour me recontacter au sujet des sorties. Elles ne sont pas transmises à des tiers.</label>
+      <p class="hint">L'adhésion à l'association (sur <a id="lien-adhesion-form" target="_blank" rel="noopener">HelloAsso</a>) reste obligatoire pour participer.</p>
 
       <p class="form-error" id="form-error" role="alert" hidden></p>
     </div>
@@ -336,9 +304,9 @@
   </form>
 </dialog>
 
-<script src="config.js?v=20261206b"></script>
-<script src="data.js?v=20261206b"></script>
-<script src="app.js?v=20261206b"></script>
+<script src="config.js?v=20261206c"></script>
+<script src="data.js?v=20261206c"></script>
+<script src="app.js?v=20261206c"></script>
 <script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>

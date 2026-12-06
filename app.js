@@ -258,16 +258,11 @@ function ouvrirFormulaire() {
   $("#dlg-inscription").showModal();
 }
 
-function majChampsConditionnels() {
-  const role = form.role.value;
-  $("#bloc-accompagne").hidden = role !== "accompagne";
-  $("#hint-adhesion").hidden = form.adherent.value !== "non";
-}
 
 function valider() {
   let ok = true, premier = null;
   $$(".invalid", form).forEach(e => e.classList.remove("invalid"));
-  for (const name of ["role", "adherent"]) {
+  for (const name of ["role"]) {
     if (!form[name].value) { ok = false; const fs = form.querySelector(`[name=${name}]`).closest("fieldset"); fs.classList.add("invalid"); premier ??= fs; }
   }
   for (const el of $$("input,select,textarea", form)) {
@@ -289,10 +284,7 @@ async function envoyer(e) {
   const f = Object.fromEntries(new FormData(form));
   const base = {
     role: f.role, prenom: f.prenom.trim(), nom: f.nom.trim(), email: f.email.trim(), telephone: f.telephone.trim(),
-    materiel: f.role === "accompagne" ? (f.materiel || null) : null,
-    besoins: f.besoins?.trim() || null, urgence_nom: f.urgence_nom.trim(), urgence_tel: f.urgence_tel.trim(),
-    adherent: f.adherent === "oui", message: f.message?.trim() || null,
-    mineur: !!f.mineur, accord_photo: !!f.photo, accord_rgpd: true
+    message: f.message?.trim() || null, accord_rgpd: true
   };
   const rows = [...selection].map(id => ({ ...base, sortie_id: id }));
   const btn = $("#btn-envoyer");
@@ -302,7 +294,7 @@ async function envoyer(e) {
     $("#dlg-inscription").close();
     $("#merci-texte").textContent = `Merci ${base.prenom} ! Votre demande pour ${rows.length} sortie${rows.length > 1 ? "s" : ""} est bien enregistrée.`;
     $("#dlg-merci").showModal();
-    selection.clear(); form.reset(); majChampsConditionnels(); majBarre();
+    selection.clear(); form.reset(); majBarre();
     places = await DB.placesPrises(); rendreProgramme();
   } catch (err) {
     console.error(err);
@@ -371,15 +363,14 @@ function rendreDetail() {
       ${Object.entries(ROLES).map(([k, v]) => `<span class="kpi">${v} : <strong>${parRole(k)}</strong></span>`).join("")}
     </div>
     ${ins.length ? `<table>
-      <thead><tr><th>Personne</th><th>Contact</th><th>Infos</th><th>Statut</th></tr></thead>
+      <thead><tr><th>Personne</th><th>Contact</th><th>Message</th><th>Statut</th></tr></thead>
       <tbody>${ins.map(i => `
         <tr class="st-${i.statut}">
           <td><strong>${esc(i.prenom)} ${esc(i.nom)}</strong><small>${ROLES[i.role] || esc(i.role)}${i.mineur ? " · mineur" : ""}</small><small>reçue le ${new Date(i.created_at).toLocaleDateString("fr-FR")}</small></td>
-          <td><a href="mailto:${esc(i.email)}">${esc(i.email)}</a><small><a href="tel:${esc(i.telephone)}">${esc(i.telephone)}</a></small><small>Urgence : ${esc(i.urgence_nom)} – ${esc(i.urgence_tel)}</small></td>
-          <td>${i.adherent ? "Adhérent·e" : "<strong>Pas encore adhérent·e</strong>"}
+          <td><a href="mailto:${esc(i.email)}">${esc(i.email)}</a><small><a href="tel:${esc(i.telephone)}">${esc(i.telephone)}</a></small>${i.urgence_nom ? `<small>Urgence : ${esc(i.urgence_nom)} – ${esc(i.urgence_tel)}</small>` : ""}</td>
+          <td>${i.message ? `<p class="msg">${esc(i.message)}</p>` : '<span class="muted">—</span>'}
             ${i.materiel ? `<small>Matériel : ${esc(i.materiel)}</small>` : ""}
-            ${i.accord_photo ? "" : "<small>Pas de photo</small>"}
-            ${i.besoins || i.message ? `<details class="more"><summary>Notes</summary>${i.besoins ? `<p>${esc(i.besoins)}</p>` : ""}${i.message ? `<p><em>${esc(i.message)}</em></p>` : ""}</details>` : ""}
+            ${i.besoins ? `<small>${esc(i.besoins)}</small>` : ""}
           </td>
           <td><select data-statut="${esc(i.id)}" aria-label="Statut de ${esc(i.prenom)}">
             ${Object.entries(STATUTS).map(([k, v]) => `<option value="${k}" ${k === i.statut ? "selected" : ""}>${v}</option>`).join("")}
@@ -419,11 +410,10 @@ async function enregistrerSortie(e) {
 
 function exporterCSV() {
   const titre = Object.fromEntries(sorties.map(s => [s.id, s]));
-  const cols = ["sortie", "date", "statut", "role", "prenom", "nom", "email", "telephone", "adherent", "materiel", "besoins", "urgence_nom", "urgence_tel", "mineur", "accord_photo", "message", "recue_le"];
+  const cols = ["sortie", "date", "statut", "role", "prenom", "nom", "email", "telephone", "message", "recue_le"];
   const lignes = inscriptions.map(i => {
     const s = titre[i.sortie_id] || {};
-    return [s.titre, s.date_debut || s.mois, STATUTS[i.statut], ROLES[i.role], i.prenom, i.nom, i.email, i.telephone, i.adherent ? "oui" : "non",
-      i.materiel, i.besoins, i.urgence_nom, i.urgence_tel, i.mineur ? "oui" : "non", i.accord_photo ? "oui" : "non", i.message, (i.created_at || "").slice(0, 10)];
+    return [s.titre, s.date_debut || s.mois, STATUTS[i.statut], ROLES[i.role], i.prenom, i.nom, i.email, i.telephone, i.message, (i.created_at || "").slice(0, 10)];
   });
   const csv = [cols, ...lignes].map(l => l.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\r\n");
   const a = document.createElement("a");
@@ -469,7 +459,6 @@ document.addEventListener("change", async (e) => {
   }
 });
 
-form.addEventListener("change", majChampsConditionnels);
 form.addEventListener("input", (e) => e.target.classList.remove("invalid"));
 form.addEventListener("submit", envoyer);
 $("#btn-continuer").addEventListener("click", ouvrirFormulaire);

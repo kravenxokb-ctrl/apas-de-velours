@@ -32,8 +32,8 @@ create table if not exists public.inscriptions (
   telephone    text not null check (length(telephone) between 8 and 30),
   materiel     text check (length(materiel) <= 100),
   besoins      text check (length(besoins) <= 2000),
-  urgence_nom  text not null check (length(urgence_nom) <= 150),
-  urgence_tel  text not null check (length(urgence_tel) between 8 and 30),
+  urgence_nom  text check (length(urgence_nom) <= 150),
+  urgence_tel  text check (length(urgence_tel) between 8 and 30),
   adherent     boolean not null default false,
   message      text check (length(message) <= 2000),
   mineur       boolean not null default false,
@@ -41,6 +41,10 @@ create table if not exists public.inscriptions (
   accord_rgpd  boolean not null check (accord_rgpd),
   created_at   timestamptz not null default now()
 );
+-- Formulaire simplifié (06/12/2026) : le contact d'urgence est demandé à l'adhésion, plus ici.
+alter table public.inscriptions alter column urgence_nom drop not null;
+alter table public.inscriptions alter column urgence_tel drop not null;
+
 create index if not exists inscriptions_sortie_idx on public.inscriptions(sortie_id);
 
 alter table public.sorties      enable row level security;
