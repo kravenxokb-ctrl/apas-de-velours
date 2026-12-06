@@ -234,3 +234,11 @@ td select{padding:6px 8px;font-size:14px;width:auto}
 .st-refusee{border-left:4px solid var(--ko);opacity:.65}
 .muted{color:var(--muted)}
 details.more summary{cursor:pointer;color:var(--orange-fonce);font-size:14px}
+
+/* Téléphone : bouton Instagram sur une ligne de texte, et seulement le post le mieux affiché
+   (Instagram coupe mal les posts publiés à plusieurs comptes sur petit écran). */
+.insta-cta .btn{max-width:100%;text-align:center;justify-content:center}
+@media (max-width:640px){
+  .insta-grid{grid-template-columns:1fr}
+  .insta-grid>:nth-child(-n+2){display:none!important}
+}
